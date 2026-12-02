@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     POSTGRES_DB: str
     POSTGRES_HOST: str
     POSTGRES_PORT: int
+    SECRET_KEY: str  # Secret key for JWT or other security-related features
+    
+    access_token_expire_minutes: int = 30  # Token expiration time in minutes
+    refresh_token_expire_days: int = 7  # Refresh token expiration time in days
 
     @property
     def database_url(self) -> URL:
